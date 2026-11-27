@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4986cad2-3eee-422c-a597-34dcb3a6ff38
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <title>VERITESURLOWM</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <style>
+    body {
+      background-color: black;
+      color: turquoise;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 1em;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+    }
+    input {
+      width: 60%;
+    }
+    button {
+      cursor: pointer;
+      background: turquoise;
+      color: black;
+    }
+    #qrCode {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>/v/v/W\v\v\</h1>
+  <h2>NA1C142</h2>
+  <input type="text" id="entry" placeholder="Entrer un nombre ou un mot">
+  <br>
+  <button onclick="convert()">Convertir</button>
+  <button onclick="window.close()">Quitter</button>
+  <p id="result"></p>
+  <canvas id="qrCode"></canvas>
+
+<script>
+const alphabet = {
+    1: 'Aso', 2: 'Bbebe', 3: 'Cco', 4: 'Dtri', 5: 'Ees', 6: 'Fange', 7: 'Gfard',
+    8: 'Hbrivol', 9: 'Iinfi', 10: 'Jsauv', 11: 'Kfeu', 12: 'Lcieux', 13: 'Msang',
+    14: 'Nan', 15: 'Oben', 16: 'Pcube', 17: 'Qhein', 18: 'Rcoup', 19: 'Spur',
+    20: 'Tsouf', 21: 'Ulien', 22: 'Vdiv', 23: 'Wfoch', 24: 'Xind', 25: 'Ychoix', 26: 'Zlev'
+};
+
+const reverse = {};
+for (const k in alphabet) reverse[alphabet[k]] = Number(k);
+
+function convert() {
+  const input = document.getElementById("entry").value;
+  let result = "";
+  if (!input) return;
+
+  const code = input.replace(/\s+/g, "");
+  const parts = code.match(/[A-Z][a-z]*/g);
+  const isNA1C = parts && parts.join("") === code && parts.every(p => reverse[p]);
+
+  if (/^\d+$/.test(input)) {
+    // Nombre -> NA1C142 (exact meme pour les grands nombres)
+    let number = BigInt(input);
+    while (number > 0n) {
+      let digit = Number(number % 26n);
+      if (digit === 0) digit = 26;
+      result = alphabet[digit] + result;
+      number = (number - BigInt(digit)) / 26n;
+    }
+  } else if (isNA1C) {
+    // NA1C142 -> nombre d'origine (conversion inverse exacte)
+    let number = 0n;
+    for (const p of parts) number = number * 26n + BigInt(reverse[p]);
+    result = number.toString();
+  } else {
+    // Mot ordinaire -> rang de chaque lettre (A=1 ... Z=26)
+    const upperInput = input.toUpperCase();
+    for (const char of upperInput) {
+      for (const [key, value] of Object.entries(alphabet)) {
+        if (value[0] === char) {
+          result += key + " ";
+          break;
+        }
+      }
+    }
+    result = result.trim();
+  }
+
+  document.getElementById("result").innerText = result;
+
+  const canvas = document.getElementById('qrCode');
+  QRCode.toCanvas(canvas, result, function (error) {
+    if (error) console.error(error);
+  });
+}
+</script>
+</body>
+</html>
